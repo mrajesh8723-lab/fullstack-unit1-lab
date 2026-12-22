@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Survey Form</title>
+  <style>
+    body { font-family: Arial; max-width: 500px; margin: 30px auto; }
+    input, select, textarea { width: 100%; margin: 6px 0 12px; padding: 8px; }
+    pre { background: #eee; padding: 10px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h2>Course Feedback Survey</h2>
+  <form id="surveyForm">
+    <input type="text" id="student" placeholder="Student Name" required>
+    <select id="rating">
+      <option value="5">5 - Excellent</option>
+      <option value="4">4 - Good</option>
+      <option value="3">3 - Average</option>
+    </select>
+    <textarea id="comments" placeholder="Your feedback..." required></textarea>
+    <button type="submit">Save Response</button>
+  </form>
+  <h3>Stored JSON Data:</h3>
+  <pre id="output">[]</pre>
+
+  <script>
+    const displayData = () => {
+      const data = JSON.parse(localStorage.getItem('surveyResponses')) || [];
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    };
+
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const entry = {
+        student: document.getElementById('student').value,
+        rating: document.getElementById('rating').value,
+        comments: document.getElementById('comments').value,
+        timestamp: new Date().toISOString()
+      };
+      const existing = JSON.parse(localStorage.getItem('surveyResponses')) || [];
+      existing.push(entry);
+      localStorage.setItem('surveyResponses', JSON.stringify(existing));
+      this.reset();
+      displayData();
+    });
+    displayData();
+  </script>
+</body>
+</html>

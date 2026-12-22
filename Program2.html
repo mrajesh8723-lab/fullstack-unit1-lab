@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation</title>
+  <style>
+    body { font-family: Arial; max-width: 400px; margin: 40px auto; }
+    input { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+    .error { color: red; font-size: 0.9em; }
+    .success { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Account Validation</h2>
+  <form id="valForm" novalidate>
+    <input type="email" id="email" placeholder="Enter Email">
+    <div id="emailErr" class="error"></div>
+    <input type="password" id="password" placeholder="Enter Strong Password">
+    <div id="passErr" class="error"></div>
+    <button type="submit">Validate & Submit</button>
+  </form>
+  <p id="status" class="success"></p>
+
+  <script>
+    document.getElementById('valForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('password').value;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+      let valid = true;
+      document.getElementById('emailErr').textContent = '';
+      document.getElementById('passErr').textContent = '';
+
+      if (!emailRegex.test(email)) {
+        document.getElementById('emailErr').textContent = 'Invalid email format.';
+        valid = false;
+      }
+      if (!passRegex.test(pass)) {
+        document.getElementById('passErr').textContent = 'Password needs 8+ chars, uppercase, lowercase, number & symbol.';
+        valid = false;
+      }
+      if (valid) document.getElementById('status').textContent = 'All inputs validated successfully!';
+    });
+  </script>
+</body>
+</html>
