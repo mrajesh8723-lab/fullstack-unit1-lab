@@ -2,36 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Registration</title>
+  <title>JSON Survey Form</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; padding: 20px; }
-    .container { background: #fff; padding: 25px; border-radius: 8px; width: 100%; max-width: 450px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
-    label { font-weight: bold; margin-bottom: 5px; }
-    input, select { padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
-    button { width: 100%; padding: 10px; background: #0056b3; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-    @media (max-width: 500px) { .container { padding: 15px; } }
+    body { font-family: Arial; max-width: 500px; margin: 30px auto; }
+    input, select, textarea { width: 100%; margin: 6px 0 12px; padding: 8px; }
+    pre { background: #eee; padding: 10px; border-radius: 4px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h2>B.Tech Registration Form</h2>
-    <form id="regForm">
-      <div class="form-group"><label>Full Name</label><input type="text" id="name" required></div>
-      <div class="form-group"><label>Roll Number</label><input type="text" id="roll" required></div>
-      <div class="form-group"><label>Branch</label>
-        <select id="branch"><option>CSE</option><option>CSE(AI & ML)</option><option>CSE(AI & DS)</option><option>CSE(AI)</option><option>ECE</option></select>
-      </div>
-      <button type="submit">Register</button>
-    </form>
-    <p id="msg" style="color: green; font-weight: bold;"></p>
-  </div>
+  <h2>Course Feedback Survey</h2>
+  <form id="surveyForm">
+    <input type="text" id="student" placeholder="Student Name" required>
+    <select id="rating">
+      <option value="5">5 - Excellent</option>
+      <option value="4">4 - Good</option>
+      <option value="3">3 - Average</option>
+    </select>
+    <textarea id="comments" placeholder="Your feedback..." required></textarea>
+    <button type="submit">Save Response</button>
+  </form>
+  <h3>Stored JSON Data:</h3>
+  <pre id="output">[]</pre>
+
   <script>
-    document.getElementById('regForm').addEventListener('submit', function(e) {
+    const displayData = () => {
+      const data = JSON.parse(localStorage.getItem('surveyResponses')) || [];
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    };
+
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      document.getElementById('msg').textContent = "Registration successful for " + document.getElementById('name').value;
+      const entry = {
+        student: document.getElementById('student').value,
+        rating: document.getElementById('rating').value,
+        comments: document.getElementById('comments').value,
+        timestamp: new Date().toISOString()
+      };
+      const existing = JSON.parse(localStorage.getItem('surveyResponses')) || [];
+      existing.push(entry);
+      localStorage.setItem('surveyResponses', JSON.stringify(existing));
+      this.reset();
+      displayData();
     });
+    displayData();
   </script>
 </body>
 </html>
